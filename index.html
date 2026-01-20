@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IB物理学用語集 - Japanese Physics Vocabulary</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Yu Gothic', 'Meiryo', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 { 
+            color: #667eea; 
+            margin-bottom: 10px; 
+            text-align: center;
+            font-size: 2em;
+        }
+        
+        .subtitle { 
+            text-align: center; 
+            color: #666; 
+            margin-bottom: 20px; 
+            font-size: 1.1em; 
+        }
+        
+        .link-box {
+            background: #e7f3ff;
+            border: 3px solid #2196F3;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .link-box a {
+            color: #0d47a1;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        .link-box a:hover {
+            text-decoration: underline;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #667eea;
+            flex-wrap: wrap;
+        }
+        
+        .tab {
+            padding: 12px 20px;
+            background: #e9ecef;
+            border: none;
+            border-radius: 10px 10px 0 0;
+            cursor: pointer;
+            font-size: 0.95em;
+            font-weight: bold;
+            color: #666;
+            transition: all 0.3s;
+        }
+        
+        .tab:hover { background: #dee2e6; }
+        .tab.active { background: #667eea; color: white; }
+        
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        
+        .stage {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            border: 3px solid #667eea;
+        }
+        
+        .stage h2 { 
+            color: #667eea; 
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+        
+        .section-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+        
+        .cloze-section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border: 3px solid #667eea;
+        }
+        
+        .cloze-section h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.2em;
+        }
+        
+        .cloze-text {
+            font-size: 1.2em;
+            line-height: 2.5;
+            color: #333;
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+        }
+        
+        .blank {
+            display: inline-block;
+            min-width: 120px;
+            padding: 8px 15px;
+            margin: 0 5px;
+            border-bottom: 3px solid #667eea;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            color: #667eea;
+            background: #e7f3ff;
+            border-radius: 5px;
+        }
+        
+        .blank:hover { 
+            background: #d0e8ff;
+            transform: translateY(-2px);
+            box-shadow: 0 3px 8px rgba(102, 126, 234, 0.3);
+        }
+        
+        .blank.revealed {
+            color: #155724;
+            background: #d4edda;
+            border-color: #28a745;
+        }
+        
+        .english-answer {
+            display: none;
+            font-size: 0.85em;
+            color: #155724;
+            font-style: italic;
+            margin-top: 3px;
+        }
+        
+        .blank.revealed .english-answer {
+            display: block;
+        }
+        
+        .question-box {
+            background: #e7f3ff;
+            border: 3px solid #2196F3;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+        
+        .question-box h3 {
+            color: #0d47a1;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+        
+        .question-text {
+            font-size: 1.1em;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .mcq-option {
+            padding: 15px;
+            margin: 10px 0;
+            background: #f8f9fa;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            font-size: 1.05em;
+        }
+        
+        .mcq-option:hover {
+            background: #e9ecef;
+            border-color: #667eea;
+        }
+        
+        .mcq-option.selected {
+            background: #e7f3ff;
+            border-color: #2196F3;
+        }
+        
+        .mcq-option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+        
+        .mcq-option.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+        
+        .feedback {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-weight: bold;
+            display: none;
+        }
+        
+        .feedback.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #28a745;
+        }
+        
+        .feedback.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #dc3545;
+        }
+        
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin: 10px 5px;
+        }
+        
+        button:hover { background: #5568d3; }
+        
+        .info-box {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .info-box p {
+            color: #856404;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+        
+        .vocab-highlight {
+            background: #d4edda;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            color: #155724;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 IB物理学用語集</h1>
+        <p class="subtitle">Japanese Physics Vocabulary with Context-Based Cloze Activities</p>
+        
+        <div class="link-box">
+            <p>📖 関連リソース / Related Resources:</p>
+            <a href="physics_language_japanese.html" target="_blank">物理学の特殊な言語 / Peculiar Physics Language</a>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('intro')">はじめに / Intro</button>
+            <button class="tab" onclick="showTab('mechanics')">力学 / Mechanics</button>
+            <button class="tab" onclick="showTab('thermo')">熱力学 / Thermodynamics</button>
+            <button class="tab" onclick="showTab('waves')">波動 / Waves</button>
+            <button class="tab" onclick="showTab('fields')">場 / Fields</button>
+            <button class="tab" onclick="showTab('nuclear')">原子核 / Nuclear</button>
+            <button class="tab" onclick="showTab('questions')">問題 / Questions</button>
+        </div>
+        
+        <!-- INTRODUCTION TAB -->
+        <div id="intro" class="tab-content active">
+            <div class="stage">
+                <h2>🎯 このリソースについて / About This Resource</h2>
+                
+                <div class="info-box">
+                    <p><strong>目的 / Purpose:</strong></p>
+                    <p>この学習ツールは、IB物理学の用語を日本語と英語の両方で練習するために設計されています。</p>
+                    <p>This learning tool is designed to practice IB Physics vocabulary in both Japanese and English.</p>
+                </div>
+                
+                <div class="info-box" style="background: #e7f3ff; border-color: #2196F3;">
+                    <p style="color: #0d47a1;"><strong>使い方 / How to Use:</strong></p>
+                    <p style="color: #0d47a1;">1. <strong>穴埋め問題:</strong> 青い枠をタッチすると英語が表示されます</p>
+                    <p style="color: #0d47a1;">2. <strong>Cloze Activities:</strong> Touch the blue boxes to reveal English translations</p>
+                    <p style="color: #0d47a1;">3. 各セクションには物理学のトピック別に分類された練習問題があります</p>
+                    <p style="color: #0d47a1;">4. 最後の「問題」タブで理解度をテストしてください</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- MECHANICS TAB -->
+        <div id="mechanics" class="tab-content">
+            <div class="stage">
+                <h2>⚙️ セクションA: 力学 / Section A: Mechanics</h2>
+                
+                <div class="cloze-section">
+                    <h3>練習1: 運動学 / Activity 1: Kinematics</h3>
+                    <div class="cloze-text">
+                        物体の<span class="blank" onclick="revealBlank(this)" data-answer="変位" data-english="displacement">______<span class="english-answer">displacement</span></span>は、
+                        位置の変化をベクトルで表したものである。<span class="blank" onclick="revealBlank(this)" data-answer="速度" data-english="velocity">______<span class="english-answer">velocity</span></span>は
+                        時間に対する変位の変化率であり、<span class="blank" onclick="revealBlank(this)" data-answer="加速度" data-english="acceleration">______<span class="english-answer">acceleration</span></span>は
+                        時間に対する速度の変化率である。<span class="blank" onclick="revealBlank(this)" data-answer="一様な" data-english="uniform">______<span class="english-answer">uniform</span></span>速度とは、
+                        大きさと方向が一定の速度を意味する。
+                    </div>
+                    <button onclick="revealAllBlanks()">すべて表示 / Reveal All</button>
+                    <button onclick="resetBlanks()">リセット / Reset</button>
+                </div>
+                
+                <div class="cloze-section">
+                    <h3>練習2: 力と運動 / Activity 2: Forces and Motion</h3>
+                    <div class="cloze-text">
+                        <span class="blank" onclick="revealBlank(this)" data-answer="力" data-english="force">______<span class="english-answer">force</span></span>は、
+                        二つの物体間の相互作用の強さを表すベクトル量である。物体が<span class="blank" onclick="revealBlank(this)" data-answer="釣り合い" data-english="equilibrium">______<span class="english-answer">equilibrium</span></span>の
+                        状態にあるとき、正味の力と正味のトルクはゼロである。<span class="blank" onclick="revealBlank(this)" data-answer="摩擦" data-english="friction">______<span class="english-answer">friction</span></span>は、
+                        二つの表面間の運動に抵抗する力である。<span class="blank" onclick="revealBlank(this)" data-answer="張力" data-english="tension">______<span class="english-answer">tension</span></span>は、
+                        紐やケーブルを通じて伝わる引っ張る力である。
+                    </div>
+                    <button onclick="revealAllBlanks()">すべて表示 / Reveal All</button>
+                    <button onclick="resetBlanks()">リセット / Reset</button>
+                </div>
+                
+                <div class="cloze-section">
+                    <h3>練習3: エネルギーと仕事 / Activity 3: Energy and Work</h3>
+                    <div class="cloze-text">
+                        <span class="blank" onclick="revealBlank(this)" data-answer="運動エネルギー" data-english="kinetic energy">______<span class="english-answer">kinetic energy</span></span>は、
+                        物体がその運動によって持つエネルギーである。<span class="blank" onclick="revealBlank(this)" data-answer="位置エネルギー" data-english="potential energy">______<span class="english-answer">potential energy</span></span>は、
+                        物体がその位置や状態によって持つエネルギーである。<span class="blank" onclick="revealBlank(this)" data-answer="仕事" data-english="work">______<span class="english-answer">work</span></span>は、
+                        力が物体を距離に沿って移動させるときに転送されるエネルギーである。<span class="blank" onclick="revealBlank(this)" data-answer="仕事率" data-english="power">______<span class="english-answer">power</span></span>は、
+                        仕事が行われる速度である。<span class="blank" onclick="revealBlank(this)" data-answer="効率" data-english="efficiency">______<span class="english-answer">efficiency</span></span>は、
+                        有用な出力エネルギーを総入力エネルギーで割ったものである。
+                    </div>
+                    <button onclick="revealAllBlanks()">すべて表示 / Reveal All</button>
+                    <button onclick="resetBlanks()">リセット / Reset</button>
+                </div>
+                
+                <div class="cloze-section">
+                    <h3>練習4: 運動量と衝突 / Activity 4: Momentum and Collisions</h3>
+                    <div class="cloze-text">
+                        <span class="blank" onclick="revealBlank(this)" data-answer="運動量" data-english="momentum">______<span class="english-answer">momentum</span></span>は、
+                        物体の質量と速度の積である。<span class="blank" onclick="revealBlank(this)" data-answer="力積" data-english="impulse">______<span class="english-answer">impulse</span></span>は、
+                        力とそれが加えられる時間間隔の積であり、運動量の変化をもたらす。<span class="blank" onclick="revealBlank(this)" data-answer="弾性の" data-english="elastic">______<span class="english-answer">elastic</span></span>衝突では
+                        運動エネルギーが保存されるが、<span class="blank" onclick="revealBlank(this)" data-answer="非弾性の" data-english="inelastic">______<span class="english-answer">inelastic</span></span>衝突では
+                        運動エネルギーが保存されない（しばしば熱に失われる）。
+                    </div>
+                    <button onclick="revealAllBlanks()">すべて表示 / Reveal All</button>
+                    <button onclick="resetBlanks()">リセット / Reset</button>
+                </div>
+                
+                <div class="cloze-section">
+                    <h3>練習5: 回転運動 / Activity 5: Rotational Motion</h3>
+                    <div class="cloze-text">
+                        <span class="blank" onclick="revealBlank(this)" data-answer="角速度" data-english="angular velocity">______<span class="english-answer">angular velocity</span></span>は、
+                        角度の変化と回転の時間間隔の比である。<span class="blank" onclick="revealBlank(this)" data-answer="慣性モーメント" data-english="moment of inertia">______<span class="english-answer">moment of inertia</span></span>は、
+                        物体の回転運動の変化に対する抵抗の尺度である。<span class="blank" onclick="revealBlank(this)" data-answer="トルク" data-english="torque">______<span class="english-answer">torque</span></span>は、
+                        角加速度を引き起こす力の回転等価物である。<span class="blank" onclick="revealBlank(this)" data-answer="向心の" data-english="centripetal">______<span class="english-answer">centripetal</span></span>力は、
+                        円形経路の中心に向かって作用する。
+                    </div>
+                    <button onclick="revealAllBlanks()">すべて表示 / Reveal All</button>
+                    <button onclick="resetBlanks()">リセット / Reset</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- THERMODYNAMICS TAB -->
+        <div id="thermo" class="tab-content">
+            <div class="stage">
+                <h2>🔥 セクションB: 熱力学 / Section B: Thermodynamics</h2>
+                
+                <div class="cloze-section">
+                    <h3>練習6: 分子運動論 / Activity 6: Kinetic Theory</h3>
+                    <div class="cloze-text">
+                        <span class="blank" onclick="revealBlank(this)" data-answer="分子運動論" data-english="kinetic theory">______<span class="english-answer">kinetic theory</span></span>は、
+                        物質中の粒子が運動エネルギーによって常に運動しているという理論である。<span class="blank" onclick="revealBlank(this)" data-answer="温度" data-english="temperature">______<span class="english-answer">temperature</span></span>は、
+                        粒子の平均運動エネルギーの尺度である。<span class="blank" onclick="revealBlank(this)" data-answer="熱平衡" data-english="thermal equilibrium">______<span class="english-answer">thermal equilibrium</span></span>は、
+                        温度が等しいため、物質間で正味のエネルギー交換が起こらない状態である。
+                    </div>
+                    <button onclick="revealAllBlanks()">すべて表示 / Reveal All</button>
+                    <button onclick="resetBlanks()">リセット / Reset</button>
+                </div>
+                
+                <div class="cloze-section">
+                    <h3>練習7: エネルギー転送 / Activity 7: Energy Transfer</h3>
+                    <div class="cloze-text">
+                        <span class="blank" onclick="revealBlank(this)" data-answer="内部エネルギー" data-english="internal energy">______<span class="english-answer">internal energy</span></span>は、
+                        系内のすべての粒子の微視的な運動エネルギーと位置エネルギーの合計である。<span class="blank" onclick="revealBlank(this)" data-answer="比熱容量" data-english="specific heat capacity">______<span class="english-answer">specific heat capacity</span></span>は、
+                        1kgの物質を1度セルシウス上げるのに必要なエネルギーである。<span class="blank" onclick="revealBlank(this)" data-answer="潜熱" data-english="latent heat">______<span class="english-answer">latent heat</span></span>は、
+                        温度の変化なしに相変化中に転送されるエネルギーである。
+                    </div>
+                    <button onclick="revealAllBlanks()">すべて表示 / Reveal All</button>
+                    <button onclick="resetBlanks()">リセット / Reset</button>
+                </div>
+                
+                <div class="cloze-section">
+                    <h3>練習8: 熱転送のメカニズム / Activity 8: Heat Transfer Mechanisms</h3>
+                    <div class="cloze-text">
+                        <span class="blank" onclick="revealBlank(this)" data-answer="熱伝導" data-english="conduction">______<span class="english-answer">conduction</span></span>は、
+                        粒子間の直接接触による熱転送である。<span class="blank" onclick="revealBlank(this)" data-answer="対流" data-english="convection">______<span class="english-answer">convection</span></span>は、
+                        流体（液体または気体）の移動による熱転送である。<span class="blank" onclick="revealBlank(this)" data-answer="放射" data-english="radiation">______<span class="english-answer">radiation</span></span>は、
+                        媒質を必要としない電磁波による熱転送である。<span class="blank" onclick="revealBlank(this)" data-answer="黒体" data-english="black body">______<span class="english-answer">black body</span></span>は、
+                        すべての周波数の放射を完全に放出し吸収する理想化された物体である。
+                    </div>
+                    <button onclick="revealAllBlanks()">すべて表示 / Reveal All</button>
+                    <button onclick="resetBlanks()">リセット / Reset</button>
+                </div>
+                
+                <div class="cloze-section">
+                    <h3>練習9: 理想気体と熱力学過程 / Activity 9: Ideal Gas and Thermodynamic Processes</h3>
+                    <div class="cloze-text">
+                        <span class="blank" onclick="revealBlank(this)" data-answer="理想気体" data-english="ideal gas">______<span class="english-answer">ideal gas</span></span>は、
+                        粒子が体積や引力を持たない理論的な気体である。<span class="blank" onclick="revealBlank(this)" data-answer="圧力" data-english="pressure">______<span class="english-answer">pressure</span></span>は、
+                        単位面積あたりに加えられる力である。<span class="blank" onclick="revealBlank(this)" data-answer="断熱の" data-english="adiabatic">______<span class="english-answer">adiabatic</span></span>過程では、
+                        周囲と熱交換が行われない。<span class="blank" onclick="revealBlank(this)" data-answer="等温の" data-english="isothermal">______<span class="english-answer">isothermal</span></span>過程は、
+                        一定の温度で起こる。<span class="blank" onclick="revealBlank(this)" data-answer="エントロピー" data-english="entropy">______<span class="english-answer">entropy</span></span>は、
+                        系の無秩序さやランダムさの度合いの尺度である。
+                    </div>
+                    <button onclick="revealAllBlanks()">すべて表示 / Reveal All</button>
+                    <button onclick="resetBlanks()">リセット / Reset</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- WAVES TAB -->
+        <div id="waves" class="tab-content">
+            <div class="stage">
+                <h2>🌊 セクションC: 波動 / Section C: Waves</h2>
+                
+                <div class="cloze-section">
+                    <h3>練習10: 波の性質 / Activity 10: Wave Properties</h3>
+                    <div class="cloze-text">
+                        波は<span class="blank" onclick="revealBlank(this)" data-answer="媒質" data-english="medium">______<span class="english-answer">medium</span></span>を通って
+                        <span class="blank" onclick="revealBlank(this)" data-answer="伝播する" data-english="propagate">______<span class="english-answer">propagate</span></span>。
+                        <span class="blank" onclick="revealBlank(this)" data-answer="振幅" data-english="amplitude">______<span class="english-answer">amplitude</span></span>は、
+                        平衡位置からの最大変位である。<span class="blank" onclick="revealBlank(this)" data-answer="波長" data-english="wavelength">______<span class="english-answer">wavelength</span></span>は、
+                        二つの連続する同一点間の距離である。<span class="blank" onclick="revealBlank(this)" data-answer="周波数" data-english="frequency">______<span class="english-answer">frequency</span></span>は、
+                        単位時間あたりの振動またはサイクルの数である。<span class="blank" onclick="revealBlank(this)" data-answer="周期" data-english="period">______<span class="english-answer">period</span></span>は、
+                        一回の完全なサイクルにかかる時間である。
+                    </div>
+                    <button onclick="revealAllBlanks()">すべて表示 / Reveal All</button>
+                    <button onclick="resetBlanks()">リセット / Reset</button>
+                </div>
+                
+                <div class="cloze-section">
+                    <h3>練習11: 波の現象 / Activity 11: Wave Phenomena</h3>
+                    <div class="cloze-text">
+                        <span class="blank" onclick="revealBlank(this)" data-answer="反射" data-english="reflection">______<span class="english-answer">reflection</span></span>は、
+                        境界や表面から波が跳ね返ることである。<span class="blank" onclick="revealBlank(this)" data-answer="屈折" data-english="refraction">______<span class="english-answer">refraction</span></span>は、
+                        波が異なる媒質を通過する際の方向の変化である。<span class="blank" onclick="revealBlank(this)" data-answer="回折" data-english="diffraction">______<span class="english-answer">diffraction</span></span>は、
+                        波が障害物の周りや開口部を通過する際に広がることである。<span class="blank" onclick="revealBlank(this)" data-answer="干渉" data-english="interference">______<span class="english-answer">interference</span></span>は、
+                        複数の波の相互作用と重ね合わせである。
+                    </div>
+                    <button onclick="revealAllBlanks()">すべて表示 / Reveal All</button>
+                    <button onclick="resetBlanks()">リセット / Reset</button>
+                </div>
+                
+                <div class="cloze-section">
+                    <h3>練習12: 定常波と共鳴 / Activity 12: Standing Waves and Resonance</h3>
+                    <div class="cloze-text">
+                        <span class="blank" onclick="revealBlank(this)" data-answer="定常波" data-english="standing wave">______<span class="english-answer">standing wave</span></span>は、
+                        干渉によってしばしば形成される一定の位置に留まる波のパターンである。<span class="blank" onclick="revealBlank(this)" data-answer="節" data-english="node">______<span class="english-answer">node</span></span>は、
+                        定常波上の振幅がゼロの点である。<span class="blank" onclick="revealBlank(this)" data-answer="腹" data-english="antinode">______<span class="english-answer">antinode</span></span>は、
+                        定常波上の最大振幅の点である。<span class="blank" onclick="revealBlank(this)" data-answer="共鳴" data-english="resonance">______<span class="english-answer">resonance</span></span>は、
+                        外力が系をその固有周波数で振動させる現象である。<span class="blank" onclick="revealBlank(this)" data-answer="倍振動" data-english="harmonic">______<span class="english-answer">harmonic</span></span>は、
+                        基本周波数の整数倍である。
+                    </div>
+                    <button onclick="revealAllBlanks()">すべて表示 / Reveal All</button>
+                    <button onclick="resetBlanks()">リセット / Reset</button>
+                </div>
+                
+                <div class="cloze-section">
+                    <h3>練習13: 単振動 / Activity 13: Simple Harmonic Motion</h3>
+                    <div class="cloze-text">
+                        <span class="blank" onclick="revealBlank(this)" data-answer="単振動" data-english="simple harmonic motion">______<span class="english-answer">simple harmonic motion</span></span>は、
+                        加速度が変位に比例し、反対方向である周期的運動である。物体が規則的なリズムで前後に動くとき、それは
+                        <span class="blank" onclick="revealBlank(this)" data-answer="振動する" data-english="oscillate">______<span class="english-answer">oscillate</span></span>と言われる。
+                        <span class="blank" onclick="revealBlank(this)" data-answer="位相" data-english="phase">______<span class="english-answer">phase</span></span>は、
+                        波のサイクル内の点の位置を表す。
+                    </div>
+                    <button onclick="revealAllBlanks()">すべて表示 / Reveal All</button>
+                    <button onclick="resetBlanks()">リセット / Reset</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- FIELDS TAB -->
+        <div id="fields" class="tab-content">
+            <div class="stage">
+                <h2>⚡ セクションD: 場と電磁気学 / Section D: Fields and Electromagnetism</h2>
+                
+                <div class="cloze-section">
+                    <h3>練習14: 場の基礎 / Activity 14: Field Fundamentals</h3>
+                    <div class="cloze-text">
+                        <span class="blank" onclick="revealBlank(this)" data-answer="場" data-english="field">______<span class="english-answer">field</span></span>は、
+                        物体が非接触力を経験する領域である。<span class="blank" onclick="revealBlank(this)" data-answer="重力場" data-english="gravitational field">______<span class="english-answer">gravitational field</span></span>は、
+                        質量を持つ物体に力を及ぼす影響の領域である。<span class="blank" onclick="revealBlank(this)" data-answer="電場" data-english="electric field">______<span class="english-answer">electric field</span></span>は、
+                        帯電した物体の周りで他の電荷が力を経験する領域である。<span class="blank" onclick="revealBlank(this)" data-answer="一様な場" data-english="uniform field">______<span class="english-answer">uniform field</span></span>は、
+                        どこでも同じ強さと方向を持つ場である。
+                    </div>
+                    <button onclick="revealAllBlanks()">すべて表示 / Reveal All</button>
+                    <button onclick="resetBlanks()">リセット / Reset</button>
+                </div>
+                
+                <div class="cloze-section">
+                    <h3>練習15: 電気回路 / Activity 15: Electric Circuits</h3>
+                    <div class="cloze-text">
+                        <span class="blank" onclick="revealBlank(this)" data-answer="電流" data-english="current">______<span class="english-answer">current</span></span>は、
+                        電荷の連続的な流れである。<span class="blank" onclick="revealBlank(this)" data-answer="抵抗" data-english="resistance">______<span class="english-answer">resistance</span></span>は、
+                        電流の流れに対する抵抗である。<span class="blank" onclick="revealBlank(this)" data-answer="回路" data-english="circuit">______<span class="english-answer">circuit</span></span>は、
+                        電気が流れる完全な経路である。<span class="blank" onclick="revealBlank(this)" data-answer="直列の" data-english="series">______<span class="english-answer">series</span></span>回路では、
+                        部品が単一の経路で接続されている。<span class="blank" onclick="revealBlank(this)" data-answer="並列の" data-english="parallel">______<span class="english-answer">parallel</span></span>回路では、
+                        部品が同じノードに接続されている。
+                    </div>
+                    <button onclick="revealAllBlanks()">すべて表示 / Reveal All</button>
+                    <button onclick="resetBlanks()">リセット / Reset</button>
+                </div>
+                
+                <div class="cloze-section">
+                    <h3>練習16: 電磁誘導 / Activity 16: Electromagnetic Induction</h3>
+                    <div class="cloze-text">
+                        <span class="blank" onclick="revealBlank(this)" data-answer="起電力" data-english="electromotive force">______<span class="english-answer">electromotive force</span></span>は、
+                        回路に電流を流すために単位電荷あたりに供給されるエネルギーである。<span class="blank" onclick="revealBlank(this)" data-answer="磁束" data-english="magnetic flux">______<span class="english-answer">magnetic flux</span></span>は、
+                        特定の面積を通過する磁場の線の総数の尺度である。変化する磁場を使用して起電力または電流を
+                        <span class="blank" onclick="revealBlank(this)" data-answer="誘導する" data-english="induce">______<span class="english-answer">induce</span></span>ことができる。
+                        <span class="blank" onclick="revealBlank(this)" data-answer="ソレノイド" data-english="solenoid">______<span class="english-answer">solenoid</span></span>は、
+                        電流を流すと磁石として作用する導線のコイルである。
+                    </div>
+                    <button onclick="revealAllBlanks()">すべて表示 / Reveal All</button>
+                    <button onclick="resetBlanks()">リセット / Reset</button>
+                </div>
+                
+                <div class="cloze-section">
+                    <h3>練習17: 電位と容量 / Activity 17: Potential and Capacitance</h3>
+                    <div class="cloze-text">
+                        <span class="blank" onclick="revealBlank(this)" data-answer="電位" data-english="potential">______<span class="english-answer">potential</span></span>は、
+                        場内で単位電荷（または質量）あたりに行われる仕事である。<span class="blank" onclick="revealBlank(this)" data-answer="電位差" data-english="potential difference">______<span class="english-answer">potential difference</span></span>は、
+                        二点間の電位の差である。<span class="blank" onclick="revealBlank(this)" data-answer="等電位" data-english="equipotential">______<span class="english-answer">equipotential</span></span>は、
+                        すべての点が同じ電位を持つ面である。<span class="blank" onclick="revealBlank(this)" data-answer="静電容量" data-english="capacitance">______<span class="english-answer">capacitance</span></span>は、
+                        系が電荷を蓄える能力である。
+                    </div>
+                    <button onclick="revealAllBlanks()">すべて表示 / Reveal All</button>
+                    <button onclick="resetBlanks()">リセット / Reset</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- NUCLEAR TAB -->
+        <div id="nuclear" class="tab-content">
+            <div class="stage">
+                <h2>☢️ セクションE: 原子核と量子物理学 / Section E: Nuclear and Quantum Physics</h2>
+                
+                <div class="cloze-section">
+                    <h3>練習18: 原子核の構造 / Activity 18: Nuclear Structure</h3>
+                    <div class="cloze-text">
+                        <span class="blank" onclick="revealBlank(this)" data-answer="核子" data-english="nucleon">______<span class="english-answer">nucleon</span></span>は、
+                        原子核に見られる陽子と中性子の総称である。<span class="blank" onclick="revealBlank(this)" data-answer="同位体" data-english="isotope">______<span class="english-answer">isotope</span></span>は、
+                        陽子の数が同じで中性子の数が異なる原子である。<span class="blank" onclick="revealBlank(this)" data-answer="結合エネルギー" data-english="binding energy">______<span class="english-answer">binding energy</span></span>は、
+                        原子核を核子に分解するのに必要なエネルギーである。<span class="blank" onclick="revealBlank(this)" data-answer="質量欠損" data-english="mass defect">______<span class="english-answer">mass defect</span></span>は、
+                        原子核の質量とその部分の質量の差である。
+                    </div>
+                    <button onclick="revealAllBlanks()">すべて表示 / Reveal All</button>
+                    <button onclick="resetBlanks()">リセット / Reset</button>
+                </div>
+                
+                <div class="cloze-section">
+                    <h3>練習19: 放射性崩壊 / Activity 19: Radioactive Decay</h3>
+                    <div class="cloze-text">
+                        <span class="blank" onclick="revealBlank(this)" data-answer="崩壊" data-english="decay">______<span class="english-answer">decay</span></span>は、
+                        不安定な原子核の自然な変換である。<span class="blank" onclick="revealBlank(this)" data-answer="半減期" data-english="half-life">______<span class="english-answer">half-life</span></span>は、
+                        放射性試料の半分が崩壊するのにかかる時間である。<span class="blank" onclick="revealBlank(this)" data-answer="放出" data-english="emission">______<span class="english-answer">emission</span></span>は、
+                        光または粒子を放出するプロセスである。<span class="blank" onclick="revealBlank(this)" data-answer="吸収" data-english="absorption">______<span class="english-answer">absorption</span></span>は、
+                        光またはエネルギーを取り込むプロセスである。
+                    </div>
+                    <button onclick="revealAllBlanks()">すべて表示 / Reveal All</button>
+                    <button onclick="resetBlanks()">リセット / Reset</button>
+                </div>
+                
+                <div class="cloze-section">
+                    <h3>練習20: 核反応 / Activity 20: Nuclear Reactions</h3>
+                    <div class="cloze-text">
+                        <span class="blank" onclick="revealBlank(this)" data-answer="核分裂" data-english="fission">______<span class="english-answer">fission</span></span>は、
+                        重い原子核がより小さな原子核に分裂し、エネルギーを放出するプロセスである。<span class="blank" onclick="revealBlank(this)" data-answer="核融合" data-english="fusion">______<span class="english-answer">fusion</span></span>は、
+                        軽い原子核が結合してより重い原子核を形成するプロセスである。どちらのプロセスでも、質量がエネルギーに
+                        <span class="blank" onclick="revealBlank(this)" data-answer="変換" data-english="transform">______<span class="english-answer">transform</span></span>される。
+                    </div>
+                    <button onclick="revealAllBlanks()">すべて表示 / Reveal All</button>
+                    <button onclick="resetBlanks()">リセット / Reset</button>
+                </div>
+                
+                <div class="cloze-section">
+                    <h3>練習21: 量子物理学 / Activity 21: Quantum Physics</h3>
+                    <div class="cloze-text">
+                        <span class="blank" onclick="revealBlank(this)" data-answer="量子化" data-english="quantization">______<span class="english-answer">quantization</span></span>は、
+                        特定の物理的性質が離散的で特定の量でのみ存在するという概念である。<span class="blank" onclick="revealBlank(this)" data-answer="光子" data-english="photon">______<span class="english-answer">photon</span></span>は、
+                        電磁放射の離散的なパケットまたは量子である。<span class="blank" onclick="revealBlank(this)" data-answer="仕事関数" data-english="work function">______<span class="english-answer">work function</span></span>は、
+                        金属から電子を除去するのに必要な最小エネルギーである。<span class="blank" onclick="revealBlank(this)" data-answer="不確定性" data-english="uncertainty">______<span class="english-answer">uncertainty</span></span>は、
+                        特定の測定対の精度の固有の限界である。<span class="blank" onclick="revealBlank(this)" data-answer="波動関数" data-english="wave function">______<span class="english-answer">wave function</span></span>は、
+                        系の量子状態の数学的記述である。
+                    </div>
+                    <button onclick="revealAllBlanks()">すべて表示 / Reveal All</button>
+                    <button onclick="resetBlanks()">リセット / Reset</button>
+                </div>
+                
+                <div class="cloze-section">
+                    <h3>練習22: 素粒子物理学 / Activity 22: Particle Physics</h3>
+                    <div class="cloze-text">
+                        <span class="blank" onclick="revealBlank(this)" data-answer="クォーク" data-english="quark">______<span class="english-answer">quark</span></span>は、
+                        ハドロンを構成する素粒子である。<span class="blank" onclick="revealBlank(this)" data-answer="レプトン" data-english="lepton">______<span class="english-answer">lepton</span></span>は、
+                        強い力を感じない素粒子（電子など）である。<span class="blank" onclick="revealBlank(this)" data-answer="ハドロン" data-english="hadron">______<span class="english-answer">hadron</span></span>は、
+                        クォークから作られる粒子（例えば、陽子と中性子）である。<span class="blank" onclick="revealBlank(this)" data-answer="反物質" data-english="antimatter">______<span class="english-answer">antimatter</span></span>は、
+                        反粒子から構成される物質である。<span class="blank" onclick="revealBlank(this)" data-answer="対消滅" data-english="annihilation">______<span class="english-answer">annihilation</span></span>は、
+                        物質と反物質が出会ってエネルギーに変わるときである。
+                    </div>
+                    <button onclick="revealAllBlanks()">すべて表示 / Reveal All</button>
+                    <button onclick="resetBlanks()">リセット / Reset</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- QUESTIONS TAB -->
+        <div id="questions" class="tab-content">
+            <div class="stage">
+                <h2>❓ 文脈問題 / Context Questions</h2>
+                
+                <div class="question-box">
+                    <h3>問題 1 / Question 1</h3>
+                    <p class="question-text">
+                        物体が<span class="vocab-highlight">一様な速度</span>で動いているとき、その<span class="vocab-highlight">加速度</span>はいくらか？
+                    </p>
+                    <div class="mcq-option" onclick="checkAnswer(1, 'A', this)">A) 正の値 / Positive value</div>
+                    <div class="mcq-option" onclick="checkAnswer(1, 'B', this)">B) 負の値 / Negative value</div>
+                    <div class="mcq-option" onclick="checkAnswer(1, 'C', this)">C) ゼロ / Zero</div>
+                    <div class="mcq-option" onclick="checkAnswer(1, 'D', this)">D) 無限大 / Infinite</div>
+                    <div id="feedback-1" class="feedback"></div>
+                </div>
+                
+                <div class="question-box">
+                    <h3>問題 2 / Question 2</h3>
+                    <p class="question-text">
+                        <span class="vocab-highlight">弾性衝突</span>では、どの量が保存されるか？
+                    </p>
+                    <div class="mcq-option" onclick="checkAnswer(2, 'A', this)">A) 運動量のみ / Momentum only</div>
+                    <div class="mcq-option" onclick="checkAnswer(2, 'B', this)">B) 運動エネルギーのみ / Kinetic energy only</div>
+                    <div class="mcq-option" onclick="checkAnswer(2, 'C', this)">C) 運動量と運動エネルギーの両方 / Both momentum and kinetic energy</div>
+                    <div class="mcq-option" onclick="checkAnswer(2, 'D', this)">D) どちらも保存されない / Neither is conserved</div>
+                    <div id="feedback-2" class="feedback"></div>
+                </div>
+                
+                <div class="question-box">
+                    <h3>問題 3 / Question 3</h3>
+                    <p class="question-text">
+                        <span class="vocab-highlight">断熱過程</span>では何が起こらないか？
+                    </p>
+                    <div class="mcq-option" onclick="checkAnswer(3, 'A', this)">A) 温度変化 / Temperature change</div>
+                    <div class="mcq-option" onclick="checkAnswer(3, 'B', this)">B) 圧力変化 / Pressure change</div>
+                    <div class="mcq-option" onclick="checkAnswer(3, 'C', this)">C) 熱交換 / Heat exchange</div>
+                    <div class="mcq-option" onclick="checkAnswer(3, 'D', this)">D) 体積変化 / Volume change</div>
+                    <div id="feedback-3" class="feedback"></div>
+                </div>
+                
+                <div class="question-box">
+                    <h3>問題 4 / Question 4</h3>
+                    <p class="question-text">
+                        <span class="vocab-highlight">定常波</span>の<span class="vocab-highlight">節</span>とは何か？
+                    </p>
+                    <div class="mcq-option" onclick="checkAnswer(4, 'A', this)">A) 最大振幅の点 / Point of maximum amplitude</div>
+                    <div class="mcq-option" onclick="checkAnswer(4, 'B', this)">B) 振幅がゼロの点 / Point of zero amplitude</div>
+                    <div class="mcq-option" onclick="checkAnswer(4, 'C', this)">C) 波長の始点 / Start of wavelength</div>
+                    <div class="mcq-option" onclick="checkAnswer(4, 'D', this)">D) 周波数が最大の点 / Point of maximum frequency</div>
+                    <div id="feedback-4" class="feedback"></div>
+                </div>
+                
+                <div class="question-box">
+                    <h3>問題 5 / Question 5</h3>
+                    <p class="question-text">
+                        <span class="vocab-highlight">屈折</span>が起こる原因は何か？
+                    </p>
+                    <div class="mcq-option" onclick="checkAnswer(5, 'A', this)">A) 波が境界で跳ね返る / Wave bounces off boundary</div>
+                    <div class="mcq-option" onclick="checkAnswer(5, 'B', this)">B) 異なる媒質で波速が変わる / Wave speed changes in different medium</div>
+                    <div class="mcq-option" onclick="checkAnswer(5, 'C', this)">C) 波が広がる / Wave spreads out</div>
+                    <div class="mcq-option" onclick="checkAnswer(5, 'D', this)">D) 二つの波が干渉する / Two waves interfere</div>
+                    <div id="feedback-5" class="feedback"></div>
+                </div>
+                
+                <div class="question-box">
+                    <h3>問題 6 / Question 6</h3>
+                    <p class="question-text">
+                        <span class="vocab-highlight">直列回路</span>では、各部品を流れる<span class="vocab-highlight">電流</span>はどうなるか？
+                    </p>
+                    <div class="mcq-option" onclick="checkAnswer(6, 'A', this)">A) 各部品で異なる / Different for each component</div>
+                    <div class="mcq-option" onclick="checkAnswer(6, 'B', this)">B) すべての部品で同じ / Same for all components</div>
+                    <div class="mcq-option" onclick="checkAnswer(6, 'C', this)">C) 最初の部品で最大 / Maximum at first component</div>
+                    <div class="mcq-option" onclick="checkAnswer(6, 'D', this)">D) 最後の部品で最大 / Maximum at last component</div>
+                    <div id="feedback-6" class="feedback"></div>
+                </div>
+                
+                <div class="question-box">
+                    <h3>問題 7 / Question 7</h3>
+                    <p class="question-text">
+                        <span class="vocab-highlight">核融合</span>では何が起こるか？
+                    </p>
+                    <div class="mcq-option" onclick="checkAnswer(7, 'A', this)">A) 重い原子核が分裂する / Heavy nucleus splits</div>
+                    <div class="mcq-option" onclick="checkAnswer(7, 'B', this)">B) 軽い原子核が結合する / Light nuclei combine</div>
+                    <div class="mcq-option" onclick="checkAnswer(7, 'C', this)">C) 電子が放出される / Electrons are emitted</div>
+                    <div class="mcq-option" onclick="checkAnswer(7, 'D', this)">D) 原子核が崩壊する / Nucleus decays</div>
+                    <div id="feedback-7" class="feedback"></div>
+                </div>
+                
+                <div class="question-box">
+                    <h3>問題 8 / Question 8</h3>
+                    <p class="question-text">
+                        <span class="vocab-highlight">光子</span>とは何か？
+                    </p>
+                    <div class="mcq-option" onclick="checkAnswer(8, 'A', this)">A) 電子の一種 / A type of electron</div>
+                    <div class="mcq-option" onclick="checkAnswer(8, 'B', this)">B) 光の量子 / A quantum of light</div>
+                    <div class="mcq-option" onclick="checkAnswer(8, 'C', this)">C) 原子核 / An atomic nucleus</div>
+                    <div class="mcq-option" onclick="checkAnswer(8, 'D', this)">D) クォークの一種 / A type of quark</div>
+                    <div id="feedback-8" class="feedback"></div>
+                </div>
+                
+                <div class="question-box">
+                    <h3>問題 9 / Question 9</h3>
+                    <p class="question-text">
+                        物体が<span class="vocab-highlight">釣り合い</span>の状態にあるとき、正味の力はいくらか？
+                    </p>
+                    <div class="mcq-option" onclick="checkAnswer(9, 'A', this)">A) 最大 / Maximum</div>
+                    <div class="mcq-option" onclick="checkAnswer(9, 'B', this)">B) ゼロ / Zero</div>
+                    <div class="mcq-option" onclick="checkAnswer(9, 'C', this)">C) 負 / Negative</div>
+                    <div class="mcq-option" onclick="checkAnswer(9, 'D', this)">D) 質量に依存 / Depends on mass</div>
+                    <div id="feedback-9" class="feedback"></div>
+                </div>
+                
+                <div class="question-box">
+                    <h3>問題 10 / Question 10</h3>
+                    <p class="question-text">
+                        <span class="vocab-highlight">潜熱</span>が関係する変化は何か？
+                    </p>
+                    <div class="mcq-option" onclick="checkAnswer(10, 'A', this)">A) 温度変化 / Temperature change</div>
+                    <div class="mcq-option" onclick="checkAnswer(10, 'B', this)">B) 圧力変化 / Pressure change</div>
+                    <div class="mcq-option" onclick="checkAnswer(10, 'C', this)">C) 相変化 / Phase change</div>
+                    <div class="mcq-option" onclick="checkAnswer(10, 'D', this)">D) 速度変化 / Velocity change</div>
+                    <div id="feedback-10" class="feedback"></div>
+                </div>
+                
+                <div class="question-box">
+                    <h3>問題 11 / Question 11</h3>
+                    <p class="question-text">
+                        <span class="vocab-highlight">向心力</span>はどの方向を向いているか？
+                    </p>
+                    <div class="mcq-option" onclick="checkAnswer(11, 'A', this)">A) 円の接線方向 / Tangent to circle</div>
+                    <div class="mcq-option" onclick="checkAnswer(11, 'B', this)">B) 円の中心に向かって / Toward center of circle</div>
+                    <div class="mcq-option" onclick="checkAnswer(11, 'C', this)">C) 円の中心から離れて / Away from center of circle</div>
+                    <div class="mcq-option" onclick="checkAnswer(11, 'D', this)">D) 鉛直上向き / Vertically upward</div>
+                    <div id="feedback-11" class="feedback"></div>
+                </div>
+                
+                <div class="question-box">
+                    <h3>問題 12 / Question 12</h3>
+                    <p class="question-text">
+                        <span class="vocab-highlight">黒体</span>の特性は何か？
+                    </p>
+                    <div class="mcq-option" onclick="checkAnswer(12, 'A', this)">A) すべての放射を反射する / Reflects all radiation</div>
+                    <div class="mcq-option" onclick="checkAnswer(12, 'B', this)">B) すべての放射を完全に吸収し放出する / Perfectly absorbs and emits all radiation</div>
+                    <div class="mcq-option" onclick="checkAnswer(12, 'C', this)">C) 放射を透過する / Transmits radiation</div>
+                    <div class="mcq-option" onclick="checkAnswer(12, 'D', this)">D) 一部の放射のみを吸収する / Absorbs only some radiation</div>
+                    <div id="feedback-12" class="feedback"></div>
+                </div>
+                
+                <div class="question-box">
+                    <h3>問題 13 / Question 13</h3>
+                    <p class="question-text">
+                        <span class="vocab-highlight">共鳴</span>が起こるのはいつか？
+                    </p>
+                    <div class="mcq-option" onclick="checkAnswer(13, 'A', this)">A) 周波数が最小のとき / When frequency is minimum</div>
+                    <div class="mcq-option" onclick="checkAnswer(13, 'B', this)">B) 駆動周波数が固有周波数と等しいとき / When driving frequency equals natural frequency</div>
+                    <div class="mcq-option" onclick="checkAnswer(13, 'C', this)">C) 振幅がゼロのとき / When amplitude is zero</div>
+                    <div class="mcq-option" onclick="checkAnswer(13, 'D', this)">D) 減衰が最大のとき / When damping is maximum</div>
+                    <div id="feedback-13" class="feedback"></div>
+                </div>
+                
+                <div class="question-box">
+                    <h3>問題 14 / Question 14</h3>
+                    <p class="question-text">
+                        <span class="vocab-highlight">半減期</span>とは何を測定するか？
+                    </p>
+                    <div class="mcq-option" onclick="checkAnswer(14, 'A', this)">A) 完全に崩壊するまでの時間 / Time for complete decay</div>
+                    <div class="mcq-option" onclick="checkAnswer(14, 'B', this)">B) 試料の半分が崩壊するまでの時間 / Time for half of sample to decay</div>
+                    <div class="mcq-option" onclick="checkAnswer(14, 'C', this)">C) 最初の崩壊までの時間 / Time until first decay</div>
+                    <div class="mcq-option" onclick="checkAnswer(14, 'D', this)">D) 放射線の強度 / Intensity of radiation</div>
+                    <div id="feedback-14" class="feedback"></div>
+                </div>
+                
+                <div class="question-box">
+                    <h3>問題 15 / Question 15</h3>
+                    <p class="question-text">
+                        <span class="vocab-highlight">トルク</span>は何を引き起こすか？
+                    </p>
+                    <div class="mcq-option" onclick="checkAnswer(15, 'A', this)">A) 直線加速度 / Linear acceleration</div>
+                    <div class="mcq-option" onclick="checkAnswer(15, 'B', this)">B) 角加速度 / Angular acceleration</div>
+                    <div class="mcq-option" onclick="checkAnswer(15, 'C', this)">C) 温度変化 / Temperature change</div>
+                    <div class="mcq-option" onclick="checkAnswer(15, 'D', this)">D) 相変化 / Phase change</div>
+                    <div id="feedback-15" class="feedback"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showTab(name) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(name).classList.add('active');
+            event.target.classList.add('active');
+        }
+        
+        // Cloze activities - show Japanese, reveal English on touch
+        function revealBlank(element) {
+            if (element.classList.contains('revealed')) return;
+            element.classList.add('revealed');
+        }
+        
+        function revealAllBlanks() {
+            const currentTab = document.querySelector('.tab-content.active');
+            currentTab.querySelectorAll('.blank:not(.revealed)').forEach(blank => {
+                blank.classList.add('revealed');
+            });
+        }
+        
+        function resetBlanks() {
+            const currentTab = document.querySelector('.tab-content.active');
+            currentTab.querySelectorAll('.blank').forEach(blank => {
+                blank.classList.remove('revealed');
+            });
+        }
+        
+        // MCQ
+        const answers = {
+            1: 'C',   // Uniform velocity → zero acceleration
+            2: 'C',   // Elastic collision → both conserved
+            3: 'C',   // Adiabatic → no heat exchange
+            4: 'B',   // Node → zero amplitude
+            5: 'B',   // Refraction → speed change
+            6: 'B',   // Series circuit → same current
+            7: 'B',   // Fusion → light nuclei combine
+            8: 'B',   // Photon → quantum of light
+            9: 'B',   // Equilibrium → zero net force
+            10: 'C',  // Latent heat → phase change
+            11: 'B',  // Centripetal → toward center
+            12: 'B',  // Black body → perfect absorber/emitter
+            13: 'B',  // Resonance → driving = natural frequency
+            14: 'B',  // Half-life → time for half decay
+            15: 'B'   // Torque → angular acceleration
+        };
+        
+        function checkAnswer(qNum, choice, element) {
+            const correct = answers[qNum] === choice;
+            const feedback = document.getElementById(`feedback-${qNum}`);
+            
+            // Remove previous selections
+            element.parentElement.querySelectorAll('.mcq-option').forEach(opt => {
+                opt.classList.remove('selected', 'correct', 'incorrect');
+            });
+            
+            element.classList.add('selected');
+            
+            if (correct) {
+                element.classList.add('correct');
+                if (!element.textContent.includes('✓')) {
+                    element.textContent = element.textContent + ' ✓';
+                }
+                feedback.className = 'feedback correct';
+                feedback.textContent = '✓ 正解！ / Correct!';
+                feedback.style.display = 'block';
+            } else {
+                element.classList.add('incorrect');
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = '✗ 不正解。もう一度！ / Incorrect. Try again!';
+                feedback.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
